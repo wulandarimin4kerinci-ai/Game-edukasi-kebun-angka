@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Kebun Angka - Matematika MI Kelas 1</title>
+    <!-- CSS Mandiri 100% Offline Tanpa Ketergantungan Internet -->
+    <style>
+        /* Reset & Dasar */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', Rounded, sans-serif;
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #dcfce7 45%, #bbf7d0 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, .font-kid {
+            font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Dekorasi Latar */
+        .bg-decor {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .sun-circle {
+            position: absolute;
+            top: -2rem;
+            right: -2rem;
+            width: 9rem;
+            height: 9rem;
+            background-color: #fcd34d;
+            border-radius: 9999px;
+            opacity: 0.8;
+            border: 8px dashed #fde68a;
+            animation: spinSlow 25s linear infinite;
+        }
+        .cloud-1 {
+            position: absolute;
+            top: 3rem;
+            left: 2rem;
+            font-size: 3.75rem;
+            opacity: 0.75;
+            animation: bounceSoft 2.5s ease-in-out infinite;
+        }
+        .cloud-2 {
+            position: absolute;
+            top: 5rem;
+            right: 25%;
+            font-size: 3rem;
+            opacity: 0.6;
+            animation: bounceSoft 2.5s ease-in-out 1s infinite;
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 20;
+            max-width: 64rem;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1rem 1rem 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 2px solid #a7f3d0;
+        }
+        .header-brand h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #047857;
+            line-height: 1.1;
+        }
+        .header-brand p {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #d97706;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+        .star-badge {
+            background-color: #fbbf24;
+            color: #451a03;
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 2px solid #fde68a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Tombol Taktil Ramah Anak */
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-kid {
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-kid:hover {
+            transform: translateY(-2px);
+        }
+        .btn-kid:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-icon-home {
+            background: #ffffff;
+            color: #0369a1;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            border: 2px solid #bae6fd;
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+        .btn-icon-sound {
+            background: #ffffff;
+            color: #d97706;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            border: 2px solid #fde68a;
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        /* Area Utama */
+        main {
+            position: relative;
+            z-index: 10;
+            flex-grow: 1;
+            max-width: 64rem;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-panel {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2.25rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        @media (min-width: 640px) {
+            .card-panel { padding: 2.25rem; }
+        }
+        .border-emerald { border: 4px solid #6ee7b7; }
+        .border-rose { border: 4px solid #fda4af; }
+        .border-amber { border: 4px solid #fcd34d; }
+
+        /* Beranda */
+        .home-panel { text-align: center; }
+        .pill-welcome {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 0.875rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+        .home-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #047857;
+            margin-bottom: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .home-title { font-size: 2.85rem; }
+        }
+        .teacher-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fffbeb;
+            border: 2px solid #fcd34d;
+            border-radius: 1rem;
+            padding: 0.625rem 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .teacher-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #064e3b;
+        }
+        .school-name {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #92400e;
+        }
+        .home-desc {
+            color: #475569;
+            font-size: 1.05rem;
+            max-width: 36rem;
+            margin: 0 auto 1.75rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Grid Pilihan Wahana */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .mode-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .mode-card {
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .mode-rose {
+            background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 4px solid #fda4af;
+        }
+        .mode-amber {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+            border: 4px solid #fcd34d;
+        }
+        .mode-emerald {
+            background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 4px solid #6ee7b7;
+        }
+        .mode-icon {
+            width: 5rem;
+            height: 5rem;
+            border-radius: 9999px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.75rem;
+            margin-bottom: 0.75rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+        }
+        .level-badge {
+            padding: 0.15rem 0.75rem;
+            border-radius: 9999px;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .bg-rose-500 { background-color: #f43f5e; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-emerald-600 { background-color: #059669; }
+        .mode-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .text-rose-800 { color: #9f1239; }
+        .text-amber-800 { color: #92400e; }
+        .text-emerald-800 { color: #065f46; }
+        .mode-card p {
+            font-size: 0.875rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .mascot-tip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            padding: 0.75rem 1.25rem;
+            border-radius: 1rem;
+            color: #0c4a6e;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Header Dalam Wahana */
+        .round-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .tag-pill {
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            font-size: 0.875rem;
+        }
+        .tag-rose { background: #ffe4e6; color: #be123c; }
+        .tag-amber { background: #fef3c7; color: #92400e; }
+        .tag-emerald { background: #d1fae5; color: #065f46; }
+        .q-counter {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #64748b;
+        }
+
+        /* Kotak Instruksi */
+        .instr-box {
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .instr-amber { background: #fffbeb; border: 2px solid #fde68a; }
+        .instr-sky { background: #f0f9ff; border: 2px solid #bae6fd; color: #082f49; }
+        .instr-emerald { background: #ecfdf5; border: 2px solid #a7f3d0; color: #022c22; justify-content: center; text-align: center; }
+
+        /* Area Kebun Buah */
+        .garden-plot {
+            min-height: 210px;
+            background: linear-gradient(180deg, #d1fae5 0%, #d9f99d 100%);
+            border-radius: 1.5rem;
+            border: 4px solid #6ee7b7;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .fruit-item {
+            transition: transform 0.2s, filter 0.2s;
+            cursor: pointer;
+            font-size: 2.5rem;
+            padding: 0.4rem 0.55rem;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border: 1px solid #a7f3d0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .fruit-item:hover { transform: scale(1.12); }
+        .fruit-picked {
+            transform: scale(0.88);
+            filter: grayscale(0.35);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .fruit-num-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #065f46;
+            height: 1rem;
+        }
+
+        /* Grid Pilihan Jawaban */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+        @media (min-width: 640px) {
+            .options-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        .opt-btn-rose {
+            padding: 1rem;
+            border-radius: 1rem;
+            background: #f43f5e;
+            color: #ffffff;
+            font-size: 1.85rem;
+            font-weight: 700;
+            border: 2px solid #fda4af;
+        }
+        .opt-btn-rose:hover { background: #e11d48; }
+        .opt-btn-emerald {
+            padding: 1rem;
+            border-radius: 1rem;
+            background: #10b981;
+            color: #ffffff;
+            font-size: 1.85rem;
+            font-weight: 700;
+            border: 2px solid #6ee7b7;
+        }
+        .opt-btn-emerald:hover { background: #059669; }
+
+        /* Wahana Urut Pot Bunga */
+        .order-slots {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            max-width: 42rem;
+            margin: 0 auto;
+            background: #ecfdf5;
+            padding: 1rem;
+            border-radius: 1.5rem;
+            border: 4px dashed #6ee7b7;
+            min-height: 115px;
+        }
+        .slot-filled {
+            border-radius: 1rem;
+            background: #10b981;
+            color: #ffffff;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #6ee7b7;
+        }
+        .slot-empty {
+            border-radius: 1rem;
+            background: rgba(255,255,255,0.85);
+            color: #94a3b8;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #6ee7b7;
+        }
+        .order-choices {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            min-height: 110px;
+        }
+        .pot-btn {
+            width: 5.5rem;
+            padding: 0.75rem 0.5rem;
+            border-radius: 1.5rem;
+            background: #fbbf24;
+            color: #451a03;
+            border: 4px solid #fde68a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .pot-btn:hover { background: #f59e0b; }
+
+        /* Wahana Penjumlahan */
+        .add-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+        @media (min-width: 768px) {
+            .add-layout { grid-template-columns: 5fr 1fr 5fr; }
+        }
+        .basket-left {
+            background: #fffbeb;
+            border-radius: 1.5rem;
+            border: 4px solid #fcd34d;
+            padding: 1rem;
+            text-align: center;
+        }
+        .basket-right {
+            background: #f0f9ff;
+            border-radius: 1.5rem;
+            border: 4px solid #7dd3fc;
+            padding: 1rem;
+            text-align: center;
+        }
+        .basket-fruits {
+            min-height: 110px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+        .basket-num-badge {
+            display: inline-block;
+            background: #ffffff;
+            padding: 0.25rem 1.25rem;
+            border-radius: 1rem;
+            font-size: 1.85rem;
+            font-weight: 700;
+        }
+        .plus-circle {
+            width: 3rem;
+            height: 3rem;
+            margin: 0 auto;
+            border-radius: 9999px;
+            background: #f43f5e;
+            color: #ffffff;
+            font-size: 1.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .eq-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #f1f5f9;
+            padding: 0.625rem 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #e2e8f0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+        .eq-qmark {
+            width: 3rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background: #ffffff;
+            border: 2px dashed #34d399;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #059669;
+        }
+
+        /* Layar Selesai & Modal Feedback */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.48);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 1.75rem;
+            max-width: 24rem;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Animasi */
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+        .animate-wiggle { animation: wiggle 0.4s ease-in-out; }
+        @keyframes popIn {
+            0% { transform: scale(0.75); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in { animation: popIn 0.35s ease-out forwards; }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dekorasi Langit & Awan -->
+    <div class="bg-decor">
+        <div class="sun-circle"></div>
+        <div class="cloud-1">☁️</div>
+        <div class="cloud-2">☁️</div>
+    </div>
+
+    <!-- ==================== HEADER GIM ==================== -->
+    <header>
+        <!-- Identitas Gim -->
+        <div class="header-brand">
+            <span style="font-size: 1.85rem;">🌻</span>
+            <div>
+                <h1>Kebun Angka</h1>
+                <p>Matematika MI Kelas 1</p>
+            </div>
+        </div>
+
+        <!-- Papan Bintang (Skor) & Kontrol -->
+        <div class="header-controls">
+            <div class="star-badge font-kid">
+                <span>⭐</span>
+                <span id="star-count">0</span>
+            </div>
+
+            <button onclick="goHome()" title="Menu Utama" class="btn-kid btn-icon-home">
+                🏠
+            </button>
+
+            <button id="sound-btn" onclick="toggleAudio()" title="Suara" class="btn-kid btn-icon-sound">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== AREA BERMAIN UTAMA ==================== -->
+    <main>
+
+        <!-- 0. LAYAR MENU UTAMA (BERANDA KEBUN) -->
+        <section id="screen-home" class="screen-view">
+            <div class="card-panel border-emerald home-panel">
+                <div class="pill-welcome">
+                    <span>🌱</span>
+                    <span>Ayo Bermain Sambil Belajar di Kebun! (Mode Offline)</span>
+                </div>
+
+                <h2 class="home-title">
+                    Petualangan Kebun Angka
+                </h2>
+
+                <!-- Identitas Guru & Sekolah -->
+                <div class="teacher-box">
+                    <p class="teacher-name">
+                        Nama Guru : WULANDARI, S.Pd
+                    </p>
+                    <p class="school-name">
+                        Nama Sekolah : MIN 4 KERINCI
+                    </p>
+                </div>
+
+                <p class="home-desc">
+                    Bantu Kiki si Kelinci Kebun menghitung panen buah, mengurutkan pot bunga 1–20, dan menjumlahkan hasil kebun!
+                </p>
+
+                <!-- 3 Pilihan Wahana Kebun -->
+                <div class="mode-grid">
+                    <!-- Wahana 1 -->
+                    <button onclick="startGameMode('count')" class="btn-kid mode-card mode-rose">
+                        <div class="mode-icon">🍎</div>
+                        <span class="level-badge bg-rose-500">LEVEL 1</span>
+                        <h3 class="text-rose-800">Petik & Hitung</h3>
+                        <p class="text-rose-800">
+                            Mengenal lambang dan jumlah bilangan 1 sampai 20
+                        </p>
+                    </button>
+
+                    <!-- Wahana 2 -->
+                    <button onclick="startGameMode('order')" class="btn-kid mode-card mode-amber">
+                        <div class="mode-icon">🪴</div>
+                        <span class="level-badge bg-amber-500">LEVEL 2</span>
+                        <h3 class="text-amber-800">Urutkan Pot</h3>
+                        <p class="text-amber-800">
+                            Mengurutkan bilangan 1–20 dari terkecil atau terbesar
+                        </p>
+                    </button>
+
+                    <!-- Wahana 3 -->
+                    <button onclick="startGameMode('add')" class="btn-kid mode-card mode-emerald">
+                        <div class="mode-icon">🧺</div>
+                        <span class="level-badge bg-emerald-600">LEVEL 3</span>
+                        <h3 class="text-emerald-800">Panen Tambah</h3>
+                        <p class="text-emerald-800">
+                            Berlatih penjumlahan sederhana sampai 20 dengan buah segar
+                        </p>
+                    </button>
+                </div>
+
+                <!-- Maskot & Tips -->
+                <div class="mascot-tip">
+                    <span style="font-size: 1.85rem;">🐰</span>
+                    <span>Pilih salah satu wahana kebun di atas untuk mulai mengumpulkan bintang!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. WAHANA 1: PETIK & HITUNG (MENGENAL BILANGAN 1-20) -->
+        <section id="screen-count" class="screen-view hidden">
+            <div class="card-panel border-rose">
+                <div class="round-header">
+                    <span class="tag-pill tag-rose">🍎 Petik & Hitung (1–20)</span>
+                    <span class="q-counter">
+                        Soal <span id="count-q-num" style="color:#e11d48;">1</span> / 5
+                    </span>
+                </div>
+
+                <div class="instr-box instr-amber">
+                    <span style="font-size: 2.25rem;">🐰</span>
+                    <div>
+                        <p id="count-instruction" style="font-size: 1.15rem; font-weight: 700;">
+                            Ketuk setiap buah untuk memetiknya ke keranjang, lalu pilih angkanya!
+                        </p>
+                        <p style="font-size: 0.875rem; color: #92400e; font-weight: 700; margin-top: 0.25rem;">
+                            Buah yang sudah dipetik: <span id="picked-counter" class="font-kid" style="font-size: 1.25rem; color: #e11d48;">0</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div id="garden-plot" class="garden-plot"></div>
+
+                <div style="text-align: center;">
+                    <p style="font-size: 0.95rem; font-weight: 800; color: #475569; margin-bottom: 0.75rem;">
+                        Ada berapa banyak buah semuanya?
+                    </p>
+                    <div id="count-options" class="options-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WAHANA 2: URUTKAN POT BUNGA (MENGURUTKAN BILANGAN 1-20) -->
+        <section id="screen-order" class="screen-view hidden">
+            <div class="card-panel border-amber">
+                <div class="round-header">
+                    <span class="tag-pill tag-amber">🪴 Urutkan Pot Bunga (1–20)</span>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <button onclick="resetOrderRound()" style="font-size: 0.75rem; font-weight: 800; background: #f1f5f9; color: #475569; padding: 0.4rem 0.75rem; border-radius: 0.75rem;">
+                            ↺ Ulangi
+                        </button>
+                        <span class="q-counter">
+                            Soal <span id="order-q-num" style="color:#d97706;">1</span> / 5
+                        </span>
+                    </div>
+                </div>
+
+                <div class="instr-box instr-sky">
+                    <span style="font-size: 2.25rem;">🌻</span>
+                    <p id="order-instruction" style="font-size: 1.15rem; font-weight: 700;">
+                        Ketuk pot bunga secara berurutan dari angka TERKECIL ke TERBESAR!
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #047857; display: block; margin-bottom: 0.5rem; text-align: center;">
+                        Rak Bunga Terurut (Hasil Pilihanmu):
+                    </span>
+                    <div id="order-slots" class="order-slots"></div>
+                </div>
+
+                <div style="text-align: center;">
+                    <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #b45309; display: block; margin-bottom: 0.75rem;">
+                        Ketuk Pot Bunga di Bawah Ini:
+                    </span>
+                    <div id="order-choices" class="order-choices"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. WAHANA 3: PANEN TAMBAH (PENJUMLAHAN SEDERHANA 1-20) -->
+        <section id="screen-add" class="screen-view hidden">
+            <div class="card-panel border-emerald">
+                <div class="round-header">
+                    <span class="tag-pill tag-emerald">🧺 Panen Penjumlahan (Hasil ≤ 20)</span>
+                    <span class="q-counter">
+                        Soal <span id="add-q-num" style="color:#059669;">1</span> / 5
+                    </span>
+                </div>
+
+                <div class="instr-box instr-emerald">
+                    <p style="font-size: 1.15rem; font-weight: 700;">
+                        Gabungkan buah di Keranjang Kiri dan Keranjang Kanan! Berapa jumlah semuanya?
+                    </p>
+                </div>
+
+                <div class="add-layout">
+                    <div class="basket-left">
+                        <div id="add-visual-a" class="basket-fruits"></div>
+                        <div class="basket-num-badge font-kid" style="border: 2px solid #fcd34d; color: #b45309;">
+                            <span id="add-num-a">4</span>
+                        </div>
+                    </div>
+
+                    <div class="plus-circle font-kid">+</div>
+
+                    <div class="basket-right">
+                        <div id="add-visual-b" class="basket-fruits"></div>
+                        <div class="basket-num-badge font-kid" style="border: 2px solid #7dd3fc; color: #0369a1;">
+                            <span id="add-num-b">3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <div class="eq-box font-kid">
+                        <span id="eq-a">4</span>
+                        <span style="color: #f43f5e;">+</span>
+                        <span id="eq-b">3</span>
+                        <span style="color: #059669;">=</span>
+                        <span class="eq-qmark">?</span>
+                    </div>
+
+                    <div id="add-options" class="options-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LAYAR SELAMAT / SELESAI LEVEL -->
+        <section id="screen-complete" class="screen-view hidden">
+            <div class="card-panel border-amber animate-pop-in" style="text-align: center; max-width: 40rem; margin: 0 auto;">
+                <div style="font-size: 4.5rem; margin-bottom: 0.75rem;">🏆</div>
+                <span class="tag-pill tag-amber" style="text-transform: uppercase; font-size: 0.75rem;">
+                    Wahana Selesai!
+                </span>
+                <h2 style="font-size: 2rem; font-weight: 700; color: #047857; margin: 0.5rem 0;">Hebat Sekali, Juara Kebun!</h2>
+                <p id="complete-msg" style="color: #475569; font-size: 1.05rem; font-weight: 600; margin-bottom: 1.5rem;">
+                    Kamu berhasil menyelesaikan semua tantangan dengan penuh semangat!
+                </p>
+
+                <div style="background: #fffbeb; border: 4px solid #fde68a; border-radius: 1.5rem; padding: 1.25rem 2.5rem; margin-bottom: 1.75rem; display: inline-block;">
+                    <span style="font-size: 0.75rem; font-weight: 800; color: #b45309; text-transform: uppercase; display: block;">Total Bintang Kamu</span>
+                    <div class="font-kid" style="font-size: 3rem; font-weight: 700; color: #f59e0b; margin-top: 0.25rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        <span>⭐</span>
+                        <span id="complete-stars">5</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                    <button onclick="replayCurrentMode()" class="btn-kid" style="padding: 1rem 1.5rem; border-radius: 1rem; background: #10b981; color: #fff; font-weight: 700; font-size: 1.1rem;">
+                        🔄 Main Lagi
+                    </button>
+                    <button onclick="goHome()" class="btn-kid" style="padding: 1rem 1.5rem; border-radius: 1rem; background: #0ea5e9; color: #fff; font-weight: 700; font-size: 1.1rem;">
+                        🏡 Pilih Wahana Lain
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== OVERLAY FEEDBACK ANAK (POPUP RAMAH) ==================== -->
+    <div id="feedback-overlay" class="hidden modal-overlay">
+        <div id="feedback-card" class="modal-card animate-pop-in" style="border: 4px solid #34d399;">
+            <div id="fb-emoji" style="font-size: 3.75rem; margin-bottom: 0.5rem;">🎉</div>
+            <h3 id="fb-title" style="font-size: 1.75rem; font-weight: 700; color: #047857; margin-bottom: 0.25rem;">Hebat! Benar!</h3>
+            <p id="fb-text" style="color: #475569; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem;">Jumlah buahnya ada 7!</p>
+            <button id="fb-btn" onclick="closeFeedback()" class="btn-kid" style="width: 100%; padding: 0.85rem; border-radius: 1rem; background: #10b981; color: #fff; font-weight: 700; font-size: 1.1rem;">
+                Lanjut ➡️
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT LOGIKA GIM & AUDIO ==================== -->
+    <script>
+        /* =========================================================================
+           1. AUDIO SINTESIS RAMAH ANAK (Web Audio API - Offline)
+           ========================================================================= */
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playNote(freq, type = 'sine', dur = 0.14, delay = 0, vol = 0.2) {
+            if (!audioEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        const Sound = {
+            tap: () => playNote(580, 'sine', 0.08, 0, 0.15),
+            pick: (step = 0) => playNote(440 + step * 35, 'triangle', 0.12, 0, 0.18),
+            yay: () => {
+                playNote(523.25, 'triangle', 0.14, 0, 0.22);
+                playNote(659.25, 'triangle', 0.14, 0.1, 0.22);
+                playNote(783.99, 'triangle', 0.14, 0.2, 0.22);
+                playNote(1046.5, 'triangle', 0.32, 0.3, 0.25);
+            },
+            oops: () => {
+                playNote(300, 'sine', 0.18, 0, 0.18);
+                playNote(240, 'sine', 0.24, 0.14, 0.18);
+            }
+        };
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('sound-btn').textContent = audioEnabled ? '🔊' : '🔇';
+            if (audioEnabled) Sound.tap();
+        }
+
+        /* =========================================================================
+           2. STATE GLOBAL & NAVIGASI LAYAR
+           ========================================================================= */
+        const GARDEN_FRUITS = [
+            { emoji: '🍎', name: 'apel merah' },
+            { emoji: '🍊', name: 'jeruk manis' },
+            { emoji: '🍓', name: 'stroberi' },
+            { emoji: '🥕', name: 'wortel segar' },
+            { emoji: '🍌', name: 'pisang kuning' },
+            { emoji: '🍉', name: 'semangka' }
+        ];
+
+        let totalStars = 0;
+        let currentMode = 'home';
+        let roundIndex = 0; // 0..4 (5 soal per wahana)
+        const TOTAL_ROUNDS = 5;
+        let pendingNextAction = null;
+
+        function addStar(amount = 1) {
+            totalStars += amount;
+            document.getElementById('star-count').textContent = totalStars;
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`screen-${screenId}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('animate-pop-in');
+            }
+        }
+
+        function goHome() {
+            Sound.tap();
+            currentMode = 'home';
+            showScreen('home');
+        }
+
+        function startGameMode(mode) {
+            Sound.tap();
+            currentMode = mode;
+            roundIndex = 0;
+            if (mode === 'count') {
+                showScreen('count');
+                setupCountRound();
+            } else if (mode === 'order') {
+                showScreen('order');
+                setupOrderRound();
+            } else if (mode === 'add') {
+                showScreen('add');
+                setupAddRound();
+            }
+        }
+
+        function replayCurrentMode() {
+            if (currentMode && currentMode !== 'home') {
+                startGameMode(currentMode);
+            } else {
+                goHome();
+            }
+        }
+
+        function showFeedback(isCorrect, title, message, onNext) {
+            const overlay = document.getElementById('feedback-overlay');
+            const card = document.getElementById('feedback-card');
+            const emoji = document.getElementById('fb-emoji');
+            const titleEl = document.getElementById('fb-title');
+            const textEl = document.getElementById('fb-text');
+            const btn = document.getElementById('fb-btn');
+
+            pendingNextAction = onNext;
+            overlay.classList.remove('hidden');
+
+            if (isCorrect) {
+                Sound.yay();
+                card.className = 'modal-card animate-pop-in';
+                card.style.border = '4px solid #34d399';
+                emoji.textContent = '🌟';
+                titleEl.style.color = '#047857';
+                titleEl.textContent = title;
+                btn.style.backgroundColor = '#10b981';
+                btn.textContent = 'Lanjut ➡️';
+            } else {
+                Sound.oops();
+                card.className = 'modal-card animate-wiggle';
+                card.style.border = '4px solid #fb7185';
+                emoji.textContent = '🐰';
+                titleEl.style.color = '#e11d48';
+                titleEl.textContent = title;
+                btn.style.backgroundColor = '#f59e0b';
+                btn.textContent = 'Coba Lagi 💪';
+            }
+            textEl.textContent = message;
+        }
+
+        function closeFeedback() {
+            Sound.tap();
+            document.getElementById('feedback-overlay').classList.add('hidden');
+            if (typeof pendingNextAction === 'function') {
+                const fn = pendingNextAction;
+                pendingNextAction = null;
+                fn();
+            }
+        }
+
+        function finishMode(modeLabel) {
+            Sound.yay();
+            document.getElementById('complete-msg').textContent =
+                `Kamu hebat sudah menyelesaikan semua tantangan di wahana ${modeLabel}!`;
+            document.getElementById('complete-stars').textContent = totalStars;
+            showScreen('complete');
+        }
+
+        /* =========================================================================
+           3. LOGIKA WAHANA 1: PETIK & HITUNG (BILANGAN 1–20)
+           ========================================================================= */
+        let countTargetNumber = 5;
+        let pickedSoFar = 0;
+
+        function setupCountRound() {
+            document.getElementById('count-q-num').textContent = roundIndex + 1;
+            pickedSoFar = 0;
+            document.getElementById('picked-counter').textContent = '0';
+
+            // Progresi bilangan bertahap: awal 1-10, lalu 11-20 agar sesuai kelas 1 SD
+            const minNum = roundIndex < 2 ? 3 : 11;
+            const maxNum = roundIndex < 2 ? 10 : 20;
+            countTargetNumber = Math.floor(Math.random() * (maxNum - minNum + 1)) + minNum;
+
+            const fruit = GARDEN_FRUITS[roundIndex % GARDEN_FRUITS.length];
+            document.getElementById('count-instruction').textContent =
+                `Ketuk setiap ${fruit.name} untuk menghitungnya, lalu pilih angkanya!`;
+
+            const plot = document.getElementById('garden-plot');
+            plot.innerHTML = '';
+
+            for (let i = 0; i < countTargetNumber; i++) {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'fruit-item';
+                item.innerHTML = `<span>${fruit.emoji}</span><span class="fruit-num-tag"></span>`;
+                item.onclick = () => {
+                    if (!item.classList.contains('fruit-picked')) {
+                        pickedSoFar++;
+                        Sound.pick(pickedSoFar);
+                        item.classList.add('fruit-picked');
+                        item.querySelector('span:last-child').textContent = pickedSoFar;
+                        document.getElementById('picked-counter').textContent = pickedSoFar;
+                    }
+                };
+                plot.appendChild(item);
+            }
+
+            // Buat 4 pilihan angka (1 benar + 3 pengecoh dekat)
+            const optionsSet = new Set([countTargetNumber]);
+            while (optionsSet.size < 4) {
+                const offset = Math.floor(Math.random() * 5) - 2;
+                const candidate = countTargetNumber + offset;
+                if (candidate >= 1 && candidate <= 20 && candidate !== countTargetNumber) {
+                    optionsSet.add(candidate);
+                }
+            }
+            const optionsArr = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+
+            const optionsBox = document.getElementById('count-options');
+            optionsBox.innerHTML = '';
+            optionsArr.forEach(num => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-kid opt-btn-rose font-kid';
+                btn.textContent = num;
+                btn.onclick = () => checkCountAnswer(num);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkCountAnswer(selectedNum) {
+            if (selectedNum === countTargetNumber) {
+                addStar(1);
+                showFeedback(
+                    true,
+                    'Benar Sekali! ⭐',
+                    `Jumlah buahnya tepat ada ${countTargetNumber}!`,
+                    () => {
+                        roundIndex++;
+                        if (roundIndex < TOTAL_ROUNDS) {
+                            setupCountRound();
+                        } else {
+                            finishMode('Petik & Hitung');
+                        }
+                    }
+                );
+            } else {
+                showFeedback(
+                    false,
+                    'Ups, Belum Tepat!',
+                    'Coba ketuk buahnya satu per satu dari awal lalu hitung lagi ya!',
+                    null
+                );
+            }
+        }
+
+        /* =========================================================================
+           4. LOGIKA WAHANA 2: URUTKAN POT BUNGA (1–20)
+           ========================================================================= */
+        let orderSequence = [];
+        let orderAscending = true;
+        let currentOrderStep = 0;
+
+        function setupOrderRound() {
+            document.getElementById('order-q-num').textContent = roundIndex + 1;
+            currentOrderStep = 0;
+
+            // Ronde 0-2: Terkecil ke Terbesar; Ronde 3-4: Terbesar ke Terkecil
+            orderAscending = roundIndex < 3;
+            const instr = document.getElementById('order-instruction');
+            instr.innerHTML = orderAscending
+                ? 'Ketuk pot bunga secara berurutan dari angka <span style="color:#059669; text-decoration:underline;">TERKECIL ke TERBESAR</span>!'
+                : 'Ketuk pot bunga secara berurutan dari angka <span style="color:#e11d48; text-decoration:underline;">TERBESAR ke TERKECIL</span>!';
+
+            // Hasilkan 5 bilangan unik dalam rentang 1-20
+            const maxRange = roundIndex < 2 ? 12 : 20;
+            const nums = new Set();
+            while (nums.size < 5) {
+                nums.add(Math.floor(Math.random() * maxRange) + 1);
+            }
+
+            orderSequence = Array.from(nums).sort((a, b) => orderAscending ? a - b : b - a);
+            renderOrderBoard();
+        }
+
+        function resetOrderRound() {
+            Sound.tap();
+            currentOrderStep = 0;
+            renderOrderBoard();
+        }
+
+        function renderOrderBoard() {
+            const slotsEl = document.getElementById('order-slots');
+            const choicesEl = document.getElementById('order-choices');
+            slotsEl.innerHTML = '';
+            choicesEl.innerHTML = '';
+
+            // Render 5 slot target
+            for (let i = 0; i < 5; i++) {
+                const slot = document.createElement('div');
+                if (i < currentOrderStep) {
+                    slot.className = 'slot-filled animate-pop-in';
+                    slot.innerHTML = `<span style="font-size:1.5rem;">🌷</span><span class="font-kid" style="font-size:1.65rem; font-weight:700;">${orderSequence[i]}</span>`;
+                } else {
+                    slot.className = 'slot-empty';
+                    slot.innerHTML = `<span style="font-size:0.75rem; font-weight:800;">${i + 1}</span><span class="font-kid" style="font-size:1.5rem;">?</span>`;
+                }
+                slotsEl.appendChild(slot);
+            }
+
+            // Render pot yang belum dipilih dalam urutan acak
+            const remaining = orderSequence.slice(currentOrderStep).sort(() => Math.random() - 0.5);
+            remaining.forEach(num => {
+                const pot = document.createElement('button');
+                pot.className = 'btn-kid pot-btn';
+                pot.innerHTML = `
+                    <span style="font-size:1.85rem;">🪴</span>
+                    <span class="font-kid" style="font-size:1.65rem; font-weight:700;">${num}</span>
+                `;
+                pot.onclick = () => handleOrderPick(num, pot);
+                choicesEl.appendChild(pot);
+            });
+        }
+
+        function handleOrderPick(pickedNum, btnEl) {
+            const expectedNum = orderSequence[currentOrderStep];
+            if (pickedNum === expectedNum) {
+                Sound.pick(currentOrderStep + 2);
+                currentOrderStep++;
+                renderOrderBoard();
+
+                if (currentOrderStep === orderSequence.length) {
+                    addStar(1);
+                    setTimeout(() => {
+                        showFeedback(
+                            true,
+                            'Urutan Sempurna! 🌻',
+                            `Semua pot bunga sudah tersusun rapi: ${orderSequence.join(' - ')}`,
+                            () => {
+                                roundIndex++;
+                                if (roundIndex < TOTAL_ROUNDS) {
+                                    setupOrderRound();
+                                } else {
+                                    finishMode('Urutkan Pot Bunga');
+                                }
+                            }
+                        );
+                    }, 250);
+                }
+            } else {
+                Sound.oops();
+                btnEl.classList.add('animate-wiggle');
+                btnEl.style.backgroundColor = '#fb7185';
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-wiggle');
+                    btnEl.style.backgroundColor = '';
+                }, 450);
+            }
+        }
+
+        /* =========================================================================
+           5. LOGIKA WAHANA 3: PANEN TAMBAH (PENJUMLAHAN ≤ 20)
+           ========================================================================= */
+        let addNumA = 3;
+        let addNumB = 4;
+        let addCorrectSum = 7;
+
+        function setupAddRound() {
+            document.getElementById('add-q-num').textContent = roundIndex + 1;
+
+            // Ronde awal hasil <= 10, ronde akhir hasil 11..20
+            if (roundIndex < 2) {
+                addNumA = Math.floor(Math.random() * 5) + 1;
+                addNumB = Math.floor(Math.random() * 5) + 1;
+            } else {
+                addNumA = Math.floor(Math.random() * 9) + 4; // 4..12
+                addNumB = Math.floor(Math.random() * (20 - addNumA)) + 1;
+            }
+            addCorrectSum = addNumA + addNumB;
+
+            const fruit = GARDEN_FRUITS[(roundIndex + 2) % GARDEN_FRUITS.length];
+
+            document.getElementById('add-num-a').textContent = addNumA;
+            document.getElementById('add-num-b').textContent = addNumB;
+            document.getElementById('eq-a').textContent = addNumA;
+            document.getElementById('eq-b').textContent = addNumB;
+
+            const visA = document.getElementById('add-visual-a');
+            const visB = document.getElementById('add-visual-b');
+            visA.innerHTML = Array(addNumA).fill(`<span>${fruit.emoji}</span>`).join('');
+            visB.innerHTML = Array(addNumB).fill(`<span>${fruit.emoji}</span>`).join('');
+
+            // Pilihan jawaban
+            const optSet = new Set([addCorrectSum]);
+            while (optSet.size < 4) {
+                const delta = Math.floor(Math.random() * 5) - 2;
+                const cand = addCorrectSum + delta;
+                if (cand >= 2 && cand <= 20 && cand !== addCorrectSum) {
+                    optSet.add(cand);
+                }
+            }
+            const opts = Array.from(optSet).sort(() => Math.random() - 0.5);
+
+            const optContainer = document.getElementById('add-options');
+            optContainer.innerHTML = '';
+            opts.forEach(val => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-kid opt-btn-emerald font-kid';
+                btn.textContent = val;
+                btn.onclick = () => checkAddAnswer(val);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function checkAddAnswer(selectedSum) {
+            if (selectedSum === addCorrectSum) {
+                addStar(1);
+                showFeedback(
+                    true,
+                    'Pintar Sekali! 🧺',
+                    `${addNumA} + ${addNumB} = ${addCorrectSum}. Panen kebunmu berhasil dihitung!`,
+                    () => {
+                        roundIndex++;
+                        if (roundIndex < TOTAL_ROUNDS) {
+                            setupAddRound();
+                        } else {
+                            finishMode('Panen Penjumlahan');
+                        }
+                    }
+                );
+            } else {
+                showFeedback(
+                    false,
+                    'Ayo Hitung Lagi!',
+                    `Hitung semua buah di keranjang kiri (${addNumA}) digabung dengan keranjang kanan (${addNumB}) ya!`,
+                    null
+                );
+            }
+        }
+    </script>
+</body>
+</html>
